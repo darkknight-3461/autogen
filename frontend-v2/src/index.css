@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e2e2f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-width: 1024px; /* Desktop-only lock */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a50;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a70;
+}
+
+/* ─── Terminal Cursor ─────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background-color: #DB0011;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+/* ─── Glow Effects ────────────────────────────────────── */
+.glow-red {
+  box-shadow: 0 0 12px rgba(219, 0, 17, 0.3), 0 0 24px rgba(219, 0, 17, 0.1);
+}
+.glow-red-text {
+  text-shadow: 0 0 12px rgba(219, 0, 17, 0.5);
+}
+
+/* ─── Noise / Grain overlay ───────────────────────────── */
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+}
+
+/* ─── Grid Background ─────────────────────────────────── */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(219, 0, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(219, 0, 17, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Node Canvas Connection Lines ────────────────────── */
+.canvas-line {
+  stroke: #DB0011;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 4 4;
+  opacity: 0.4;
+}
+
+/* ─── Chat Message Highlights ─────────────────────────── */
+.terminal-highlight {
+  color: #DB0011;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+}
+
+/* ─── Usage Bar ───────────────────────────────────────── */
+.usage-bar {
+  height: 4px;
+  background: #1e1e35;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.usage-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #DB0011, #99000c);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ─── Stat number shimmer ─────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.stat-number {
+  background: linear-gradient(90deg, #ffffff 0%, #DB0011 50%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
